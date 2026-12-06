@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GAPS Model of Service Quality: Diagnostic Lab</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📐</text></svg>">
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--ink:#14212b;--mute:#52606d;--line:#d5dde5;--teal:#0b6e6e;--tealbg:#dff2f1;--gold:#b8860b;--goldbg:#fdf1cf;--ok:#1a7f45;--okbg:#dff3e6;--bad:#b3261e;--badbg:#fbe3e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181f;--card:#18232c;--ink:#e8eef3;--mute:#9fb0be;--line:#2b3a46;--teal:#5fd0cb;--tealbg:#12343a;--gold:#f0c24b;--goldbg:#3a3015;--ok:#6fd49a;--okbg:#14301f;--bad:#ff8a80;--badbg:#3b1a18}}
+:root[data-theme="dark"]{--bg:#10181f;--card:#18232c;--ink:#e8eef3;--mute:#9fb0be;--line:#2b3a46;--teal:#5fd0cb;--tealbg:#12343a;--gold:#f0c24b;--goldbg:#3a3015;--ok:#6fd49a;--okbg:#14301f;--bad:#ff8a80;--badbg:#3b1a18}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Noto Serif",serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3,button,.sans{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;margin:2.2em 0 .5em;color:var(--teal)}
+h3{font-size:1.05rem;margin:0 0 .3em}
+p{margin:.5em 0}
+.lead{color:var(--mute);font-size:1.05rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.outcomes{border-left:4px solid var(--gold);background:var(--goldbg);padding:10px 16px;border-radius:0 8px 8px 0}
+.outcomes ul{margin:.3em 0;padding-left:1.2em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--tealbg);font-family:"Segoe UI",Roboto,Arial,sans-serif}
+/* model */
+.model{display:grid;gap:8px;margin:14px 0}
+.zone{font:600 .85rem "Segoe UI",Roboto,Arial,sans-serif;color:var(--mute);margin-top:6px}
+.node{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:.95rem}
+.gapbtn{display:block;width:100%;text-align:left;border:2px dashed var(--gold);background:var(--goldbg);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:.95rem}
+.gapbtn[aria-expanded="true"],.gapbtn:hover{border-style:solid}
+.gapbtn:focus-visible,.opt:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.gapinfo{display:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:.97rem}
+.gapinfo.open{display:block}
+.g5{border-color:var(--bad);background:var(--badbg)}
+/* lab */
+.ev{font-size:1.05rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.opt,.btn{font:600 .95rem "Segoe UI",Roboto,Arial,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px;border-radius:8px;cursor:pointer;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.btn{background:var(--teal);color:#fff;border-color:var(--teal);text-align:center}
+:root[data-theme="dark"] .btn{color:#06201f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06201f}}
+.fb{display:none;margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--tealbg);font-size:.97rem}
+.fb.show{display:block}
+.prog{font:600 .9rem "Segoe UI",Roboto,Arial,sans-serif;color:var(--mute)}
+textarea{width:100%;min-height:90px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+details{margin:8px 0}summary{cursor:pointer;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-weight:600}
+.small{font-size:.88rem;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.btn,.opts{display:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="small sans">Marketing of Services · MBA elective · Self-study page and in-class activity</p>
+<h1>The GAPS Model: diagnosing service quality problems</h1>
+<p class="lead">Customers judge a service by comparing what they expected with what they felt they received. The GAPS Model (Parasuraman, Zeithaml and Berry) shows four places inside the company where that comparison can go wrong.</p>
+
+<div class="outcomes sans">
+<strong>Learning outcomes</strong>
+<ul>
+<li>Explain the different perspectives of service quality.</li>
+<li>Use the GAPS Model to diagnose and address service quality problems.</li>
+</ul>
+</div>
+
+<h2>Part 1. Five perspectives on "quality"</h2>
+<p>Before measuring quality, a manager must decide whose definition of quality counts. Garvin's five approaches, applied to services:</p>
+<div class="card scroll">
+<table>
+<tr><th>Perspective</th><th>Core idea</th><th>Service example</th></tr>
+<tr><td>Transcendent</td><td>Quality is "innate excellence", recognised when you see it but hard to define.</td><td>A heritage hotel that guests simply feel is "the best".</td></tr>
+<tr><td>Product-based</td><td>Quality is a measurable amount of attributes.</td><td>A train that arrives within 5 minutes of schedule 98% of the time.</td></tr>
+<tr><td>User-based</td><td>Quality is whatever satisfies the customer. It is subjective and differs by person.</td><td>One patient values a long consultation, another values a short wait.</td></tr>
+<tr><td>Manufacturing-based</td><td>Quality is conformance to specification and "doing it right first time".</td><td>A bank branch that processes every account opening in the standard 30 minutes.</td></tr>
+<tr><td>Value-based</td><td>Quality is the trade-off between benefits and price or effort.</td><td>A budget airline: fewer frills, but accepted because the fare is low.</td></tr>
+</table>
+</div>
+<p><strong>Quick check:</strong> A customer says "the food was fine, but not worth ₹900." Which perspective is she using?</p>
+<details><summary>Show answer</summary><p>Value-based. She is weighing perceived benefit against price. Her judgment is also user-based because it is personal.</p></details>
+
+<h2>Part 2. The model: explore the gaps</h2>
+<p>Select each gap to see what it means and the usual causes. Gap 5 is the one customers feel. Gaps 1 to 4 are the internal causes.</p>
+<div class="model" id="model"></div>
+<div class="card">
+<h3>Five dimensions customers use (SERVQUAL)</h3>
+<p><strong>Reliability</strong> (do what you promised), <strong>Responsiveness</strong> (willingness to help promptly), <strong>Assurance</strong> (competence and courtesy that build trust), <strong>Empathy</strong> (individual attention), <strong>Tangibles</strong> (facilities, equipment, appearance). Reliability is consistently ranked most important across services.</p>
+</div>
+
+<h2>Part 3. Diagnostic lab: CityCare Diagnostics</h2>
+<div class="card">
+<p><strong>The case.</strong> CityCare Diagnostics is a fictional chain of pathology labs in a metro city, with 12 collection centres and one central lab. Online reviews are falling and repeat visits are down 18%. You are the consultant. Six pieces of evidence follow. For each, decide which gap is the <em>main</em> cause.</p>
+</div>
+<div class="card" id="lab" aria-live="polite"></div>
+
+<h2>Part 4. Apply it</h2>
+<div class="card">
+<p>Choose a service you know (a college, a hospital, a food-delivery app, a bank branch, a coaching institute). Name one real problem. Then answer:</p>
+<ol>
+<li>Which gap is the main cause? What evidence would you collect to confirm it?</li>
+<li>Which perspective of quality is the company using, and which is the customer using?</li>
+<li>Give one low-cost fix and say how you would know it worked.</li>
+</ol>
+<textarea aria-label="Your analysis" placeholder="Write your analysis here. This page does not save it, so copy it before you leave."></textarea>
+</div>
+
+<h2>For the instructor</h2>
+<details class="card"><summary>Suggested 60-minute flow</summary>
+<ul>
+<li><strong>0–10 min:</strong> Pose the hook: "Why can two people rate the same service differently?" Introduce the five perspectives (Part 1).</li>
+<li><strong>10–25 min:</strong> Walk the model on the board. Let students open each gap (Part 2).</li>
+<li><strong>25–45 min:</strong> Groups of 3–4 work through the CityCare lab and justify each choice before revealing it.</li>
+<li><strong>45–58 min:</strong> Each group presents its Part 4 analysis in 90 seconds.</li>
+<li><strong>58–60 min:</strong> Exit ticket: "Name one gap you would test first in your own organisation, and why."</li>
+</ul></details>
+<details class="card"><summary>Discussion prompts and debrief notes</summary>
+<ul>
+<li>Evidence 5 is a trick. It describes the customer's overall experience, which is Gap 5 itself. Ask: what does the model tell us to do next? (Look for the gaps 1 to 4 behind it.)</li>
+<li>Many real cases have more than one gap. Ask students to rank by which gap, once closed, would unlock the others.</li>
+<li>Challenge: is it always right to close Gap 1? What if customer expectations are unreasonable? (Link to managing expectations through Gap 4.)</li>
+<li>Extension: map each gap to the SERVQUAL dimension that is most affected.</li>
+</ul></details>
+<p class="small">References: Parasuraman, Zeithaml &amp; Berry (1985), "A Conceptual Model of Service Quality and Its Implications for Future Research", <em>Journal of Marketing</em>; Zeithaml, Bitner &amp; Gremler, <em>Services Marketing</em>. CityCare is a fictional case written for teaching. Free to adapt for classroom use.</p>
+</main>
+<script>
+const GAPS=[
+{id:1,n:"Gap 1: Knowledge gap",d:"Customer expectations vs. management's perception of them.",c:"Little market research; no upward communication from front-line staff; too many management layers; not listening to complaints.",f:"Run customer interviews and surveys, read complaint logs, have managers spend time at the front line, set up feedback channels."},
+{id:2,n:"Gap 2: Policy (standards) gap",d:"Management's perception vs. the service design and standards set.",c:"No clear service standards, poor service design, no measurable goals, lack of management commitment.",f:"Translate customer needs into measurable standards (for example turnaround time), design the process, set targets."},
+{id:3,n:"Gap 3: Delivery gap",d:"Service standards vs. what is actually delivered.",c:"Untrained or overloaded staff, poor employee-job fit, weak technology, no empowerment, conflicting roles.",f:"Hire and train for the role, give tools and authority, fix capacity, align incentives with standards."},
+{id:4,n:"Gap 4: Communication gap",d:"Actual delivery vs. what the customer is told.",c:"Overpromising in ads, weak coordination between marketing and operations, inconsistent messages across outlets.",f:"Promise only what operations can deliver, share campaigns with front-line teams before launch, communicate honestly."}
+];
+const m=document.getElementById('model');
+const top=[`<div class="zone">Customer side</div><div class="node">Expected service</div>`];
+let html=`<div class="zone">Customer side</div><div class="node">Expected service</div>
+<button class="gapbtn g5" aria-expanded="false" data-g="5"><strong>Gap 5: Customer gap</strong> (expected service vs. perceived service)</button>
+<div class="gapinfo" id="gi5"><p><strong>What it is:</strong> The difference between what customers expected and what they perceived they received. It is the sum of Gaps 1 to 4.</p><p><strong>How to use it:</strong> Measure it first (for example with SERVQUAL or reviews), then trace it back to the internal gaps.</p></div>
+<div class="node">Perceived service</div>
+<div class="zone">Company side</div>`;
+const order=[["Management perceptions of customer expectations",1],["Service quality specifications (standards)",2],["Service delivery",3],["External communications to customers",4]];
+order.forEach(([t,g])=>{
+ const G=GAPS[g-1];
+ html+=`<div class="node">${t}</div><button class="gapbtn" aria-expanded="false" data-g="${g}"><strong>${G.n}</strong>: ${G.d}</button><div class="gapinfo" id="gi${g}"><p><strong>Typical causes:</strong> ${G.c}</p><p><strong>Ways to close it:</strong> ${G.f}</p></div>`;
+});
+m.innerHTML=html.replace(/<div class="node">Management perceptions[^<]*<\/div>/,'<div class="node">Management perceptions of customer expectations</div>');
+m.querySelectorAll('.gapbtn').forEach(b=>b.addEventListener('click',()=>{
+ const p=document.getElementById('gi'+b.dataset.g);
+ const o=p.classList.toggle('open');b.setAttribute('aria-expanded',o);
+}));
+
+const EV=[
+{t:"Management is convinced patients choose a lab mainly on price and keeps cutting rates. Exit interviews show that patients actually care most about getting reports on time and about accuracy.",a:1,why:"Management has misread what customers want. That is the knowledge gap.",fix:"Run patient interviews and a SERVQUAL survey. Share the results with the leadership team before any further pricing decisions."},
+{t:"Everyone agrees that patients want reports within 6 hours, yet CityCare has no turnaround-time standard. Each technician sorts and processes samples in their own way.",a:2,why:"Management knows what customers want but has not turned it into a standard or process. That is the policy gap.",fix:"Set a measurable standard (for example 90% of routine reports within 6 hours), then design the sample-flow process to meet it."},
+{t:"The standard says samples must be collected within 15 minutes of arrival. Three centres are short-staffed, and phlebotomists were never trained on the new analyser, so queues and errors pile up.",a:3,why:"A good standard exists, but people and systems cannot deliver it. That is the delivery gap.",fix:"Fix staffing at the three centres, train staff on the analyser, and track standard compliance by centre."},
+{t:"An advertisement says \"Reports in 4 hours. Guaranteed.\" The central lab's real average turnaround is 24 hours, and the lab team never saw the campaign.",a:4,why:"The promise does not match delivery, and marketing and operations did not coordinate. That is the communication gap.",fix:"Pull the claim, promise only what operations can deliver, and require operations sign-off on every campaign."},
+{t:"Customer satisfaction scores are low. Patients say the experience was \"nothing like we expected\" and the NPS has fallen 20 points.",a:5,why:"This describes the gap between expectation and perception itself. It is the symptom, not the cause.",fix:"Treat it as the headline measure. Next, check Gaps 1 to 4 to find which internal gaps are producing it."},
+{t:"The website promises home sample collection \"in all areas\". Franchise centres were never told, so patients who book are turned away at the door.",a:4,why:"A promise made to customers is not shared with the people who deliver it, a horizontal communication failure. That is the communication gap.",fix:"Brief all centres before any launch and align the website with the areas actually served."}
+];
+const lab=document.getElementById('lab');
+let i=0,score=0,done=false;
+const NAMES=["Gap 1 Knowledge","Gap 2 Policy","Gap 3 Delivery","Gap 4 Communication","Gap 5 Customer"];
+function render(){
+ if(i>=EV.length){
+  lab.innerHTML=`<h3>Result: ${score} of ${EV.length} correct</h3><p>${score>=5?"Strong diagnosis. You can separate symptoms from causes.":score>=3?"Good start. Review the typical causes of the gaps you missed, then try again.":"Re-read Part 2, paying attention to the typical causes of each gap, then try again."}</p><button class="btn" id="again">Try again</button>`;
+  document.getElementById('again').onclick=()=>{i=0;score=0;render()};return;
+ }
+ const e=EV[i];
+ lab.innerHTML=`<div class="prog">Evidence ${i+1} of ${EV.length}</div><p class="ev">${e.t}</p><p class="sans"><strong>Which gap is the main cause?</strong></p><div class="opts">${NAMES.map((n,k)=>`<button class="opt" data-k="${k+1}">${n}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+ lab.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const k=+b.dataset.k;const ok=k===e.a;if(ok)score++;
+  lab.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===e.a)x.classList.add('right')});
+  if(!ok)b.classList.add('wrong');
+  const fb=document.getElementById('fb');
+  fb.innerHTML=`<p><strong>${ok?"Correct.":"Not quite. The main cause is "+NAMES[e.a-1]+"."}</strong> ${e.why}</p><p><strong>Fix:</strong> ${e.fix}</p><button class="btn" id="next">${i<EV.length-1?"Next evidence":"See result"}</button>`;
+  fb.classList.add('show');
+  document.getElementById('next').onclick=()=>{i++;render()};
+  document.getElementById('next').focus();
+ });
+}
+render();
+</script>
+</body>
+</html>
